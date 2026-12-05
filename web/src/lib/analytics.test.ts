@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { byCategory, cashAt, cashCurve, fixedVsVariable, indicators, netWorth, projectedAt, reserveStatus, status, totals } from './analytics'
+import { balanceAdjustment, byCategory, cashAt, cashCurve, fixedVsVariable, indicators, netWorth, projectedAt, reserveStatus, status, totals } from './analytics'
 import { parseMoney } from './format'
 import type { Category, Entry } from './types'
 
@@ -164,5 +164,13 @@ describe('parseMoney', () => {
     expect(parseMoney('1234.5')).toBe(123450)
     expect(parseMoney('R$ 89')).toBe(8900)
     expect(parseMoney('1.234')).toBe(123400)
+  })
+})
+
+describe('balanceAdjustment', () => {
+  it('fecha a diferença entre app e banco', () => {
+    expect(balanceAdjustment(100_00, 100_00)).toBeNull()
+    expect(balanceAdjustment(100_00, 130_50)).toEqual({ kind: 'Income', amountCents: 30_50 })
+    expect(balanceAdjustment(100_00, -20_00)).toEqual({ kind: 'Expense', amountCents: 120_00 })
   })
 })

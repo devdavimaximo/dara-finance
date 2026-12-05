@@ -482,3 +482,13 @@ export function categoryMatrix(entries: Entry[], kind: Kind, categories: Categor
     .map((r) => ({ ...r, share: total ? r.total / total : 0, avg: months.length ? r.total / months.length : 0 }))
     .sort((a, b) => b.total - a.total)
 }
+
+/**
+ * Ajuste de saldo ("sem origem"): quando o caixa do app difere do banco (lançamentos esquecidos), gera o
+ * lançamento que fecha a diferença — receita se sobrou dinheiro, despesa se faltou. `null` = já bate.
+ */
+export function balanceAdjustment(appCash: number, bankCash: number): { kind: 'Income' | 'Expense'; amountCents: number } | null {
+  const diff = bankCash - appCash
+  if (diff === 0) return null
+  return { kind: diff > 0 ? 'Income' : 'Expense', amountCents: Math.abs(diff) }
+}
