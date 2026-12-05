@@ -1,3 +1,4 @@
+import { registerServiceWorker } from './lib/update'
 import { QueryCache, QueryClient } from '@tanstack/react-query'
 import { PersistQueryClientProvider, type PersistQueryClientOptions } from '@tanstack/react-query-persist-client'
 import { StrictMode } from 'react'
@@ -63,5 +64,5 @@ createRoot(document.getElementById('root')!).render(
 )
 
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}))
+  registerServiceWorker()
 }

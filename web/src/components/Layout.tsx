@@ -7,6 +7,7 @@ import { useSession } from '../lib/session'
 import { roleLabel, type Workspace } from '../lib/types'
 import { EntrySheet } from './EntrySheet'
 import { SyncBanner } from './SyncBanner'
+import { UpdateBanner } from './UpdateBanner'
 import { InstallButton } from './InstallButton'
 import { Sheet } from './ui'
 
@@ -24,7 +25,7 @@ const nav = [
 export function Logo({ className }: { className?: string }) {
   return (
     <span className={clsx('inline-flex items-center gap-2.5', className)}>
-      {/* A marca tem fundo preto próprio: vira um "ícone de app" igual nos dois temas. */}
+      {/* Marca dourada com fundo transparente: funciona nos dois temas. */}
       <img src="/logo-mark.png" alt="" width={32} height={32} className="size-8 rounded-[9px]" />
       <span className="display text-xl font-bold">dara</span>
     </span>
@@ -144,7 +145,7 @@ export function Layout({ children }: { children: ReactNode }) {
           </div>
         </header>
 
-        <main key={workspace.id} className="mx-auto w-full max-w-7xl px-4 pb-32 pt-5 sm:px-6 lg:px-10 lg:pb-12 lg:pt-8"><SyncBanner />{children}</main>
+        <main key={workspace.id} className="mx-auto w-full max-w-7xl px-4 pb-32 pt-5 sm:px-6 lg:px-10 lg:pb-12 lg:pt-8"><UpdateBanner /><SyncBanner />{children}</main>
       </div>
 
       {/* Mobile: navegação inferior com botão central */}

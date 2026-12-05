@@ -10,7 +10,12 @@ const PRECACHE = __PRECACHE__
 
 self.addEventListener('install', (e) => {
   // cache: 'reload' ignora o cache HTTP: arquivos de nome fixo (ícones, manifest) vêm sempre na versão do deploy.
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()))
+  // Sem skipWaiting aqui: a versão nova espera a pessoa tocar em "Atualizar" (src/lib/update.ts).
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE.map((u) => new Request(u, { cache: 'reload' })))))
+})
+
+self.addEventListener('message', (e) => {
+  if (e.data?.type === 'SKIP_WAITING') self.skipWaiting()
 })
 
 self.addEventListener('activate', (e) => {
